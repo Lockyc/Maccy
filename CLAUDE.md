@@ -8,7 +8,7 @@ Personal fork of [p0deje/Maccy](https://github.com/p0deje/Maccy), released from 
 - `main` — the release branch and GitHub's default; `lockstep.sh release Maccy` fast-forwards it to `dev`. Never commit code to it.
 - `upstream/master` (the remote-tracking ref) is the untouched upstream; `just upstream` lists what `dev` hasn't merged, `just sync` merges it into `dev` (merge, never rebase — `dev` is pushed and never force-pushed). The `upstream` remote fetches no tags: fork tags are `v*`, upstream's are bare, and only `v*` belong on origin.
 
-Keep the diff against upstream small: fork-only files (`justfile`, `VERSION`, `install.sh`, `fork/`, `mycelium.toml`, `.github/README.md`, this file, and the `.gitignore` additions) are additions upstream never touches, and build config goes in `justfile` overrides rather than `Maccy.xcodeproj`. A fork test goes in an existing test file: a new file means a pbxproj edit.
+Keep the diff against upstream small: fork-only files (`justfile`, `VERSION`, `install.sh`, `fork/`, `mycelium.toml`, `.github/README.md`, `docs/release-queue.md`, this file, and the `.gitignore` additions) are additions upstream never touches, and build config goes in `justfile` overrides rather than `Maccy.xcodeproj`. A fork test goes in an existing test file: a new file means a pbxproj edit.
 
 ## Build, install, release
 
