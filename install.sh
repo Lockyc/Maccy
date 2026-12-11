@@ -65,7 +65,7 @@ import_old_data() {
     ditto "$old_data/Application Support/Maccy" "$new_data/Application Support/Maccy" ||
         fail "couldn't copy your history into $new_data. Re-run to try again."
     if [ -f "$old_data/Preferences/org.p0deje.Maccy.plist" ]; then
-        defaults import "$new_data/Preferences/$bundle_id""$old_data/Preferences/org.p0deje.Maccy.plist" ||
+        defaults import "$new_data/Preferences/$bundle_id" "$old_data/Preferences/org.p0deje.Maccy.plist" ||
             fail "couldn't bring over your settings. Re-run to try again."
     fi
     rm -f "$import_marker"
