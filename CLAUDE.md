@@ -21,6 +21,8 @@ fork test goes in an existing test file: a new file means a pbxproj edit.
 
 ## Build, install, release
 
+Every release reads `docs/release-queue.md` first and runs each entry it makes due.
+
 `just build` · `just install` (replaces `/Applications/Maccy.app` and relaunches) ·
 `just test`. `install.sh` installs the latest release (and on a first install imports the
 history and settings of the old `org.p0deje.Maccy` container). A release is

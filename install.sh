@@ -79,7 +79,7 @@ main() {
     [ "$major" -ge 14 ] || fail "Maccy needs macOS 14 or later; this Mac runs $(sw_vers -productVersion)."
 
     # Only ever replace a Maccy this developer signed; an upstream install is someone else's app.
-    if [ -e "$target" ] && ! codesign -dv "$target" 2>&1 | grep -qx "TeamIdentifier=$team"; then
+    if [ -e "$target" ] && ! grep -qx "TeamIdentifier=$team" < <(codesign -dv "$target" 2>&1); then
         fail "$target is upstream's Maccy, not this fork. Quit it and move it to the Trash, then re-run."
     fi
 
@@ -95,7 +95,7 @@ main() {
         fail "the download's Maccy.app is a link."
     codesign --verify --strict --deep "$new" 2>/dev/null || fail "the download's signature doesn't verify."
     info=$(codesign -dv "$new" 2>&1) || fail "the download's signature can't be read."
-    printf '%s\n' "$info" | grep -qx "TeamIdentifier=$team" ||
+    grep -qx "TeamIdentifier=$team" <<<"$info" ||
         fail "the download isn't signed by this fork's developer."
     spctl --assess --type execute "$new" 2>/dev/null || fail "macOS won't open the download: it isn't notarized."
     version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$new/Contents/Info.plist")
